@@ -132,16 +132,16 @@ Totalmente. Abre una Discussion. Si tiene apoyo, la priorizamos.
 ## ⚖️ Legal
 
 ### ¿Es legal?
-Es fan project educativo. Respectamos derechos de autor.
+Es un proyecto hecho por fans con fines educativos. Respetamos los derechos de autor y la propiedad intelectual.
 
 ### ¿Bajo qué licencia está?
-MIT License - puedes usar, modificar, distribuir con créditos.
+El proyecto se distribuye bajo la licencia **CC BY-NC-SA 4.0** (Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional). Puedes usar, modificar y distribuir el código, siempre que sea sin fines comerciales, con atribución y manteniendo la misma licencia.
 
 ### ¿Puedo hacer mods?
-¡Sí! Planeamos un sistema completo de mods en v2.0.
+¡Sí! De hecho, planeamos un sistema de mods en el futuro. Cualquier mod derivado del código original debe cumplir con la licencia del proyecto (CC BY-NC-SA 4.0).
 
-### ¿Puedo monetizar?
-No, es open source. Las ganancias van a mantener el proyecto.
+### ¿Puedo monetizar mi versión o un mod?
+No. La licencia (NC - NoComercial) prohíbe explícitamente cualquier uso comercial del código o de sus derivados.
 
 ---
 
@@ -186,40 +186,40 @@ localStorage fue limpiado. Intenta recuperar de backups de navegador.
 ## 🎓 Para desarrolladores
 
 ### ¿Cómo empiezo a contribuir?
-1. Lee [Guía de desarrollo](6.-Guía-de-desarrollo)
-2. Fork el repo
-3. Crea rama feature/mi-feature
-4. Abre PR
+1. Lee la [Guía de desarrollo](6.-Guía-de-desarrollo)
+2. Haz un fork del repositorio
+3. Crea una rama para tu nueva funcionalidad (`feature/mi-feature`)
+4. Envía un Pull Request
 
-### ¿Qué pull requests aceptan?
-- Bug fixes
-- Features en el roadmap
-- Mejoras de documentación
-- Refactoring de código
+### ¿Qué pull requests se aceptan?
+- Corrección de bugs
+- Características del roadmap
+- Mejoras en la documentación
+- Refactorización de código
 - Tests
 
-### ¿Necesito CLA?
-No, con tu PR contribuyes bajo MIT.
+### ¿Necesito un CLA (Acuerdo de Licencia de Contribuidor)?
+No. Al enviar un Pull Request, aceptas que tu contribución se distribuya bajo la misma licencia del proyecto (CC BY-NC-SA 4.0).
 
-### ¿Cuál es el proceso de review?
-1. Automático: ESLint + Tests
-2. Manual: Code review
-3. Feedback o Merge
+### ¿Cuál es el proceso de revisión?
+1. **Automático**: ESLint + Tests
+2. **Manual**: Revisión de código por los mantenedores
+3. **Feedback o Merge**: Se proporciona feedback o se fusiona el código.
 
 ---
 
 ## 💡 Ideas para mejoras
 
-### ¿Cómo sugiero arquitectura?
-Abre una Discussion en GitHub para discutir.
+### ¿Cómo sugiero cambios en la arquitectura?
+Abre una Discussion en GitHub para discutirlo con la comunidad.
 
-### ¿Pueden usar mis sprites/assets?
-¡Sí! Bajo MIT license con créditos.
+### ¿Pueden usar mis sprites o assets?
+¡Claro! Siempre y cuando aceptes que se distribuyan bajo la misma licencia del proyecto (CC BY-NC-SA 4.0).
 
 ### ¿Puedo hacer un sitio web para el juego?
-¡Perfecto! Abre issue para coordinar.
+¡Perfecto! Abre un issue para coordinar y asegurar que todo esté alineado.
 
 ---
 
-¿No encontraste respuesta? 
-👉 [Abre una Discussion](https://github.com/tu-usuario/pcfubtol-remake/discussions)
+¿No encontraste tu respuesta? 
+👉 [Abre una Discussion](https://github.com/mapiedra/pcfutbol-remake/discussions)
