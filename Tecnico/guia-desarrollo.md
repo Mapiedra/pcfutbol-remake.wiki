@@ -81,7 +81,7 @@ screenManager.render()
 
 ## 🗺️ Roadmap y Tareas
 
-La planificación del proyecto se gestiona de forma transparente a través de GitHub. Para ver el estado actual del desarrollo, las próximas características y las tareas pendientes, por favor consulta nuestro **[Roadmap del Proyecto](./8.‐Roadmap.md)**.
+La planificación del proyecto se gestiona de forma transparente a través de GitHub. Para ver el estado actual del desarrollo, las próximas características y las tareas pendientes, por favor consulta nuestro **[Roadmap del Proyecto](../general/roadmap.md)**.
 
 ---
 

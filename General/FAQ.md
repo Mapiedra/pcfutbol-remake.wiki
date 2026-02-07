@@ -31,7 +31,7 @@ Planeado para v2.0. Ahora es single-player.
 Para este proyecto, vanilla JS es suficiente y mantiene el bundle pequeño.
 
 ### ¿Puedo contribuir?
-¡Claro! Lee la [Guía de desarrollo](6.-Guía-de-desarrollo).
+¡Claro! Lee la [Guía de desarrollo](../tecnico/guia-desarrollo.md).
 
 ### ¿Cómo reporto un bug?
 Crea un [issue en GitHub](https://github.com/tu-usuario/pcfubtol-remake/issues) con:
@@ -44,14 +44,14 @@ Crea un [issue en GitHub](https://github.com/tu-usuario/pcfubtol-remake/issues) 
 Crea una [Discussion en GitHub](https://github.com/tu-usuario/pcfubtol-remake/discussions) describiendo tu idea.
 
 ### ¿Cuál es el estado del proyecto?
-Mira el [Roadmap](8.-Roadmap) para el roadmap completo.
+Mira el [Roadmap](./roadmap.md) para el roadmap completo.
 
 ---
 
 ## 🚀 Deployment
 
 ### ¿Dónde está alojado?
-Actualmente en GitHub Pages. Planeamos más opciones.
+Actualmente en **Vercel**. El despliegue es automático con cada push a la rama `master`.
 
 ### ¿Es rápido?
 Sí! Bundle de ~15 KB y carga en <1 segundo.
@@ -186,7 +186,7 @@ localStorage fue limpiado. Intenta recuperar de backups de navegador.
 ## 🎓 Para desarrolladores
 
 ### ¿Cómo empiezo a contribuir?
-1. Lee la [Guía de desarrollo](6.-Guía-de-desarrollo)
+1. Lee la [Guía de desarrollo](../tecnico/guia-desarrollo.md)
 2. Haz un fork del repositorio
 3. Crea una rama para tu nueva funcionalidad (`feature/mi-feature`)
 4. Envía un Pull Request

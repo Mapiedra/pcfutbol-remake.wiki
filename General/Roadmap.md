@@ -30,6 +30,6 @@ La mejor manera de contribuir es participando directamente en nuestro flujo de t
 1.  **Revisa el [Roadmap en GitHub Projects](https://github.com/mapiedra/pcfutbol-remake/projects)** para entender las prioridades actuales.
 2.  **Explora los [Issues abiertos](https://github.com/mapiedra/pcfutbol-remake/issues)** para encontrar una tarea en la que te gustaría trabajar.
 3.  Si tienes una nueva idea, **[crea un nuevo Issue](https://github.com/mapiedra/pcfutbol-remake/issues/new/choose)** para discutirla con el equipo.
-4.  Para más detalles sobre el proceso de desarrollo y cómo hacer un Pull Request, consulta nuestra **[Guía de Desarrollo](./6.‐Guía‐de‐desarrollo.md)**.
+4.  Para más detalles sobre el proceso de desarrollo y cómo hacer un Pull Request, consulta nuestra **[Guía de Desarrollo](../tecnico/guia-desarrollo.md)**.
 
 Al centralizar nuestra planificación y tareas en GitHub, mantenemos un proceso transparente y colaborativo. ¡Tu participación es bienvenida!
