@@ -6,7 +6,9 @@ Este documento detalla la arquitectura e implementación del sistema de audio, l
 
 El sistema se basa en un patrón de **Observer** centralizado en `AppState`.
 - `AppState` mantiene el estado de la configuración (volumen, mute) y notifica cambios.
-- `MusicPlayer` se suscribe a estos cambios y reacciona (ajustando volumen, pausando, reproduciendo).
+- `MusicPlayer` gestiona la música de fondo (archivos externos).
+- `SoundEffects` gestiona los sonidos de la interfaz (generados dinámicamente).
+- Ambos módulos se suscriben a los cambios en `AppState` y reaccionan ajustando su volumen o silenciándose.
 - Los componentes de UI (`Settings`) leen el estado inicial y envían actualizaciones a `AppState`.
 
 ---
@@ -80,7 +82,48 @@ La mayoría de navegadores modernos bloquean la reproducción automática de aud
 
 ---
 
-## 4. Componentes de UI
+## 4. Efectos de Sonido (`SoundEffects`)
+
+Ubicación: `src/core/SoundEffects.js`
+
+A diferencia de la música, los efectos de sonido se generan dinámicamente utilizando la **Web Audio API**. Esto permite tener sonidos ligeros, de alta calidad y personalizables sin cargar archivos `.mp3` adicionales.
+
+### Sonidos Disponibles
+El sistema incluye varios tipos de sonidos pre-diseñados:
+- **`Click`**: Sonido rápido y seco para botones.
+- **`Hover`**: Pulso sutil de alta frecuencia para navegación.
+- **`Success`**: Arpegio ascendente brillante (C5-E5-G5-C6).
+- **`Error`**: Tono grave y disonante para acciones fallidas.
+- **`Notification`**: Campana suave descendente.
+- **`Transition`**: Barrido de frecuencia (*sweep*) para cambios de pantalla.
+
+### Vinculación Automática (Auto-Binding)
+Para evitar añadir código manualmente a cada botón de la interfaz, el `ScreenManager` ejecuta automáticamente el método `attachToSelectors` después de renderizar cualquier pantalla.
+- **Selectores automáticos**: `button`, `a`, `.clickable`.
+- **Efecto**: Añade sonidos de *hover* al entrar con el ratón y *click* al pulsar de forma transparente.
+
+### API de Uso
+Para reproducir sonidos manualmente desde cualquier parte del código JS:
+
+```javascript
+import { soundEffects } from './core/SoundEffects.js'
+
+// Método genérico
+soundEffects.play('success')
+
+// Métodos específicos
+soundEffects.playClick()
+soundEffects.playTransition()
+```
+
+Para vincular un elemento generado dinámicamente que no entre en los selectores globales:
+```javascript
+soundEffects.attachToElement(miElementoDOM)
+```
+
+---
+
+## 5. Componentes de UI
 
 ### Modal Genérico (`Modal.js`)
 Un wrapper reutilizable para mostrar ventanas emergentes. Gestiona la estructura HTML básica del modal, cierre y superposición.
@@ -109,7 +152,7 @@ La UI no necesita suscribirse a cambios externos mientras está abierta, ya que 
 
 ---
 
-## 5. Añadir Nueva Música
+## 6. Añadir Nueva Música
 
 El sistema es dinámico y basado en archivos:
 1. Colocar archivos `.mp3` en `public/assets/music/`.
