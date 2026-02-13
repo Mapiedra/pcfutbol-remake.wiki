@@ -20,11 +20,13 @@ El estado de la configuración se gestiona en `src/core/AppState.js`.
 ### Estructura de Datos
 ```javascript
 this.settings = {
-  music: { volume: 80, muted: false },
+  music: { volume: 80, muted: false, folder: 'PCFutbol 7' },
   effects: { volume: 100, muted: false }, // FX
   voices: { volume: 100, muted: false }   // Voces / Comentarios
 }
 ```
+
+- **folder**: Nombre de la subcarpeta dentro de `/assets/music/` que contiene la colección actual.
 
 ### Persistencia
 - **Carga**: Al instanciarse `AppState`, se carga la configuración desde `localStorage` (`pcfutbol_settings`).
@@ -53,11 +55,13 @@ Ubicación: `src/core/MusicPlayer.js`
 
 El `MusicPlayer` es un singleton que gestiona la música de fondo.
 
-### Inicialización
-1. Carga `public/assets/music/playlist.json`.
-2. Lee los archivos listados en el JSON.
-3. Se suscribe a `AppState` para escuchar cambios de volumen/mute.
-4. Inicia la reproducción aleatoria (si no está muteado).
+### Inicialización e Intercambio
+1. Lee la carpeta configurada en `AppState.settings.music.folder` (por defecto `PCFutbol 7`).
+2. Carga `public/assets/music/[FOLDER]/playlist.json`.
+3. Lee los archivos listados en dicho JSON.
+4. Se suscribe a `AppState` para escuchar cambios de volumen, mute **y carpeta**.
+5. Si se cambia la carpeta en las opciones, el reproductor reinicia la carga de la playlist y cambia la música automáticamente.
+6. Inicia la reproducción aleatoria (si no está muteado).
 
 ### Lógica de Reproducción
 - **Aleatoria**: Selecciona una canción al azar de la lista, evitando repetir la misma canción consecutivamente (si hay más de 1).
@@ -154,13 +158,17 @@ La UI no necesita suscribirse a cambios externos mientras está abierta, ya que 
 
 ## 6. Añadir Nueva Música
 
-El sistema es dinámico y basado en archivos:
-1. Colocar archivos `.mp3` en `public/assets/music/`.
-2. Editar `public/assets/music/playlist.json` y añadir los nombres de archivo al array.
-
+El sistema soporta múltiples colecciones organizadas por carpetas:
+1. Crear una subcarpeta en `public/assets/music/` (ej: `Mis Canciones`).
+2. Colocar archivos `.mp3` dentro.
+3. Crear un archivo `playlist.json` en esa subcarpeta con el listado de archivos:
 ```json
 [
   "cancion1.mp3",
   "tema_2.mp3"
 ]
+```
+4. Añadir la opción al menú desplegable en `src/templates/settings.html`:
+```html
+<option value="Mis Canciones">Mi Colección</option>
 ```
