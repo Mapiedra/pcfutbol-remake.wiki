@@ -23,6 +23,7 @@ Bienvenido a la wiki oficial de **PC Fútbol Remake**, el proyecto open-source q
 - **[Guía de Desarrollo](tecnico/guia-desarrollo.md)** - Configuración del entorno y cómo contribuir.
 - **[Sistema de Audio](tecnico/sistema-audio.md)** - Funcionamiento del motor de audio y volumen.
 - **[Publicación](tecnico/publicacion.md)** - Proceso de desplegue y CI/CD.
+- **[Configuración PWA](tecnico/PWA.md)** - Guía sobre la configuración de la Progressive Web App.
 
 ---
 
