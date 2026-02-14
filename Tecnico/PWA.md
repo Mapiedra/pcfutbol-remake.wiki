@@ -1,24 +1,36 @@
 # Configuración de PWA
 
 ## Descripción General
-El proyecto está configurado como una Aplicación Web Progresiva (PWA), lo que permite que sea instalable en dispositivos móviles y de escritorio, y que funcione offline (si se configura el Service Worker, pendiente).
+El proyecto funciona como una **Aplicación Web Progresiva (PWA)** completa. Utiliza `vite-plugin-pwa` para gestionar la generación del Service Worker y el manifiesto de la aplicación, permitiendo:
 
-## Archivos Clave
-- `public/manifest.json`: Contiene la metada de la aplicación (nombre, iconos, colores).
-- `public/icons/`: Directorio que contiene los iconos generados para diferentes resoluciones.
-- `index.html`: Enlaza el manifiesto y define el `theme-color`.
+- **Instalación**: La app se puede instalar en escritorio y móviles como una aplicación nativa.
+- **Soporte Offline**: Gracias al Service Worker y la estrategia de caché, la aplicación carga instantáneamente y funciona sin conexión a internet.
+- **Actualizaciones Automáticas**: La aplicación detecta nuevas versiones y actualiza el Service Worker automáticamente (`autoUpdate`).
 
-## Generación de Assets
-Los iconos se encuentran en `public/icons`. Se requieren las siguientes variantes:
-- `icon-192x192.png`: Icono estándar pequeño.
-- `icon-512x512.png`: Icono estándar grande.
-- `apple-touch-icon.png`: Icono para dispositivos iOS (180x180).
-- `maskable-icon-*.png`: Iconos con área segura para máscaras de Android.
+## Configuración Técnica (`vite.config.js`)
+La configuración de la PWA se centraliza en `vite.config.js` mediante el plugin `VitePWA`.
 
-Para regenerar estos iconos, se recomienda usar una herramienta de generación de assets PWA a partir del archivo base `public/icon.png`.
+```javascript
+VitePWA({
+  registerType: 'autoUpdate',
+  includeAssets: ['favicon.ico', 'icons/*.png'],
+  manifest: {
+    // ... metadatos del manifiesto (nombre, colores, iconos)
+  }
+})
+```
 
-## Verificación
-Para verificar que la PWA está configurada correctamente:
-1. Abrir las herramientas de desarrollador en el navegador.
-2. Ir a la pestaña "Application" -> "Manifest".
-3. Verificar que no haya errores y que los iconos se carguen correctamente.
+## Archivos Generados
+Al ejecutar `npm run build`, el plugin genera en `dist/`:
+- `sw.js`: El Service Worker que maneja la caché y el modo offline.
+- `manifest.webmanifest`: El archivo de manifiesto generado dinámicamente.
+- `registerSW.js`: Script para registrar el Service Worker.
+
+## Desarrollo
+En modo desarrollo (`npm run dev`), el Service Worker no suele estar activo por defecto para facilitar el debugging. Para probar la funcionalidad PWA completa:
+
+1. Ejecutar `npm run build`
+2. Ejecutar `npm run preview`
+
+## Assets
+Los iconos fuente se encuentran en `public/icons/` y son referenciados en la configuración del plugin. El archivo `public/manifest.json` original ha sido **eliminado** (o renombrado a `.bak`) en favor de la generación dinámica.

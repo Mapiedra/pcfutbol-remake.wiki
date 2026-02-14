@@ -24,6 +24,7 @@
 
 - **ESLint** - Linting y code style
 - **Terser** - Minificador de JavaScript
+- **vite-plugin-pwa** - Generación de Service Worker y manifiesto PWA
 - **@vitejs/plugin-basic-ssl** - Plugin de Vite para SSL
 
 ```json
